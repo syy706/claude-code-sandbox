@@ -1,0 +1,18 @@
+server:
+  port: 3000
+  host: "0.0.0.0"
+
+auth:
+  apiKeys:
+    - "dev-key-change-me"
+
+container:
+  image: "claude-code-sandbox:latest"
+  cpuLimit: 1
+  memoryLimit: "512m"
+  diskLimit: "1g"
+  idleTimeoutMs: 1800000
+  networkEnabled: false
+
+session:
+  maxSessions: 50
