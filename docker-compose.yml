@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./config:/app/config
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - sandbox-base
+
+  sandbox-base:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: claude-code-sandbox:latest
+    entrypoint: ["echo", "Sandbox base image built"]
