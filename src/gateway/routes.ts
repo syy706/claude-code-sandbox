@@ -24,7 +24,8 @@ export function createRoutes(
   });
 
   router.get("/sessions/:id", (req: Request, res: Response) => {
-    const session = store.get(req.params.id);
+    const id = String(req.params.id);
+    const session = store.get(id);
     if (!session) {
       res.status(404).json({ error: "Session not found" });
       return;
@@ -40,7 +41,8 @@ export function createRoutes(
   });
 
   router.delete("/sessions/:id", async (req: Request, res: Response) => {
-    const session = store.get(req.params.id);
+    const id = String(req.params.id);
+    const session = store.get(id);
     if (!session) {
       res.status(404).json({ error: "Session not found" });
       return;
@@ -56,7 +58,8 @@ export function createRoutes(
   });
 
   router.get("/sessions/:id/history", (req: Request, res: Response) => {
-    const session = store.get(req.params.id);
+    const id = String(req.params.id);
+    const session = store.get(id);
     if (!session) {
       res.status(404).json({ error: "Session not found" });
       return;
@@ -65,7 +68,8 @@ export function createRoutes(
   });
 
   router.post("/sessions/:id/config", async (req: Request, res: Response) => {
-    const session = store.get(req.params.id);
+    const id = String(req.params.id);
+    const session = store.get(id);
     if (!session) {
       res.status(404).json({ error: "Session not found" });
       return;
